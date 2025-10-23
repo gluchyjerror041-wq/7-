@@ -1,0 +1,123 @@
+﻿<Window x:Class="ChemicalElements.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Периодическая система элементов" 
+        Height="700" 
+        Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая панель - поиск и список -->
+        <StackPanel Grid.Column="0" Background="LightBlue">
+            <TextBlock Text="Периодическая система элементов" 
+                      FontSize="16" 
+                      FontWeight="Bold" 
+                      Background="DarkBlue" 
+                      Foreground="White"
+                      Padding="10"
+                      TextWrapping="Wrap"
+                      TextAlignment="Center"/>
+
+            <TextBox x:Name="SearchTextBox" 
+                    Margin="10" 
+                    Padding="5"
+                    TextChanged="SearchTextBox_TextChanged"
+                    ToolTip="Поиск по названию, символу или номеру"/>
+
+            <ComboBox x:Name="CategoryComboBox"
+                     Margin="10,0,10,10"
+                     Padding="5"
+                     SelectionChanged="CategoryComboBox_SelectionChanged">
+                <ComboBoxItem Content="Все элементы" IsSelected="True"/>
+                <ComboBoxItem Content="Щелочные металлы"/>
+                <ComboBoxItem Content="Щелочноземельные металлы"/>
+                <ComboBoxItem Content="Переходные металлы"/>
+                <ComboBoxItem Content="Лантаноиды"/>
+                <ComboBoxItem Content="Актиноиды"/>
+                <ComboBoxItem Content="Постпереходные металлы"/>
+                <ComboBoxItem Content="Металлоиды"/>
+                <ComboBoxItem Content="Неметаллы"/>
+                <ComboBoxItem Content="Галогены"/>
+                <ComboBoxItem Content="Благородные газы"/>
+            </ComboBox>
+
+            <TextBlock x:Name="ResultsCountText" 
+                      Text="Всего элементов: 118" 
+                      FontWeight="Bold"
+                      Margin="10,0,10,5"
+                      HorizontalAlignment="Center"/>
+
+            <ListBox x:Name="ElementsListBox" 
+                    Height="450"
+                    Margin="10,0,10,10"
+                    SelectionChanged="ElementsListBox_SelectionChanged"
+                    FontSize="11"/>
+        </StackPanel>
+
+        <!-- Правая панель - информация -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Margin="10">
+            <StackPanel>
+                <TextBlock x:Name="ElementTitle" 
+                          Text="Выберите элемент из списка" 
+                          FontSize="20" 
+                          FontWeight="Bold"
+                          Margin="0,0,0,20"
+                          HorizontalAlignment="Center"/>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Атомный номер:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="AtomicNumberText" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Символ:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="SymbolText" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Атомная масса:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="AtomicMassText" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Группа:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="GroupText" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Период:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="PeriodText" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Категория:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" x:Name="CategoryText" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Электронная конфигурация:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="6" Grid.Column="1" x:Name="ElectronConfigText" Margin="0,0,0,5" TextWrapping="Wrap"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Электроотрицательность:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="7" Grid.Column="1" x:Name="ElectronegativityText" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Год открытия:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="8" Grid.Column="1" x:Name="DiscoveryYearText" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="9" Grid.Column="0" Text="Первооткрыватель:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="9" Grid.Column="1" x:Name="DiscovererText" Margin="0,0,0,5" TextWrapping="Wrap"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
